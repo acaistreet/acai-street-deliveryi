@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açaí Street Delivery</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#1b1b1b;color:#fff;margin:0;padding:0}
+    header{background:#4b1366;padding:15px;text-align:center}
+    header img{max-width:160px;height:auto}
+    main{padding:20px}
+    .card{background:#2a2a2a;border-radius:10px;padding:15px;margin-bottom:15px}
+    h1,h2{margin-top:0}
+    label{display:block;margin:8px 0}
+    button{background:#8e2de2;border:none;color:#fff;padding:12px 18px;border-radius:8px;font-size:16px;width:100%}
+    .total{font-size:18px;font-weight:bold;text-align:center;margin-top:15px}
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- LOGO AJUSTADA -->
+  <img src="https://images.unsplash.com/photo-1604908177522-4290fcd0a7e4?q=80&w=400" alt="Açaí Street Delivery">
+</header>
+
+<main>
+  <h1>Monte seu Açaí</h1>
+
+  <div class="card">
+    <h2>Acompanhamentos (até 3 grátis)</h2>
+
+    <!-- MULTI SELEÇÃO -->
+    <label><input type="checkbox" class="acomp" value="Leite Ninho"> Leite Ninho</label>
+    <label><input type="checkbox" class="acomp" value="Granola"> Granola</label>
+    <label><input type="checkbox" class="acomp" value="Paçoca"> Paçoca</label>
+    <label><input type="checkbox" class="acomp" value="Banana"> Banana</label>
+    <label><input type="checkbox" class="acomp" value="Morango"> Morango</label>
+    <label><input type="checkbox" class="acomp" value="Leite Condensado"> Leite Condensado</label>
+  </div>
+
+  <div class="total" id="total">Total: R$ 15,00</div>
+
+  <button onclick="calcular()">Atualizar Pedido</button>
+</main>
+
+<script>
+  const precoBase = 15;
+
+  function calcular(){
+    const checks = document.querySelectorAll('.acomp:checked');
+    let extras = 0;
+
+    if(checks.length > 3){
+      extras = (checks.length - 3) * 3;
+    }
+
+    const total = precoBase + extras;
+    document.getElementById('total').innerText = `Total: R$ ${total},00`;
+  }
+</script>
+
+</body>
+</html>
